@@ -1,0 +1,13 @@
+plugins {
+    id "java"
+    id "org.teavm" version "0.17.1"
+}
+repositories { mavenCentral() }
+tasks.withType(JavaCompile).configureEach { options.release = 17 }
+teavm {
+    all { mainClass = "app.Main" }
+    c {
+        minHeapSize = 4
+        maxHeapSize = 128
+    }
+}
